@@ -1,0 +1,1 @@
+TODO: Document functionality of SAML-validator and how to set it up.
