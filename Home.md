@@ -62,3 +62,25 @@ The script requires a web server (for example Apache, nginx, lighttpd, etc.) wit
 * Gentoo:
 `# USE="simplexml xml xmlwriter" emerge www-servers/apache dev-lang/php`
 
+## Integration to Jagger
+
+To integrate *SAML-validator* to [Jagger](http://jagger.heanet.ie) follow this procedure:
+
+1. Log in to Jagger as a user with appropriate privileges and go to *Federations*.
+2. Select desired federation by clicking on its name, navigate to *Validators* tab and click *Add* button.
+3. Type desired validator name, i.e. `Example.org`, in *Federation validator name*.
+4. Check *Enabled* check box by clicking on it.
+5. Check *Enabled on provider registraion page* check box by clicking on it.
+6. Check *Mandatory* check box by clicking on it. This causes metadata not passing the validations being unable to register.
+7. Type desired description, i.e. `Example.org federation validator`, in *Description*.
+8. Type the URL of your SAML-validator with trailing `?` symbol, i.e. `https://www.example.org/saml-validator/validator.php?`, in *URL of federation validator*.
+9. Type `GET` in *HTTP Method*.
+10. Type `filename` in *Arg name where entity metadata will be assigned to*.
+11. Type `&` in *Args separator in URL (GET)*.
+12. Type `returncode` in *Elements names containing return code*.
+13. Type `0` in *Expected value for success*.
+14. Type `1` in *Expected value for warning*.
+15. Type `2` in *Expected value for error*.
+16. Type `3` in *Expected value for critical*.
+17. Type `message info` in *Elements names containing message*.
+
