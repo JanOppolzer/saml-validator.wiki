@@ -1,0 +1,64 @@
+# SAML-validator Wiki
+
+SAML-validator is a simple script written in PHP to validate SAML metadata. It consists of various tests that metadata has to pass before it is accepted to [Czech academic identity federation eduID.cz](https://www.eduid.cz) or [Testbed federation czTestFed](https://www.eduid.cz/en/cztestfed/index).
+
+## Available Tests
+
+This tool currently includes the following tests:
+
+1. Validity against `saml-schema-metadata-2.0.xsd` schema.
+2. Validity agains `sstc-saml-metadata-ui-v1.0.xsd` schema.
+3. Certificates have to be valid and the public keys have satisfy the bit-size condition. 30 days (`$CERTIFICATE_VALIDITY`) and 2048 bits (`$KEY_SIZE`) are the default values [1].
+4. Precisely one `<shibmd:Scope>` element is required within `<md:IDPSSODescriptor>` element and zero or one is allowed within `<md:AttributeAuthorityDescriptor>` element [2].
+5. The `regexp` attribute of all `<shibmd:Scope>` elements must be equal to *false* value [3].
+6. The value of a `<shibmd:Scope>` element must be equal to a substring of an `entityID` of the entity [3].
+7. Elements `<mdui:DisplayName>`, `<mdui:Description>` and `<mdui:InformationUrl>` contained within `<mdui:UIInfo>` elements must be present in Czech (`xml:lang="cs"`) and English (`xml:lang="en"`) version.
+8. An element `<mdui:Logo>` contained within `<mdui:UIInfo>` is mandatory for *Identity Providers* in order to show an icon in [WAYF/DS](https://www.eduid.cz/en/tech/wayf).
+9. Metadata must contain an `<md:Organization>` element.
+10. At least one `<md:ContactPerson>` element with `contactType="technical"` attribute must be present.
+11. A correct content of `<eduidmd:RepublishRequest>` element for [eduGAIN export](https://www.eduid.cz/cs/tech/edugain) is required or no `<eduidmd:RepublishRequest>` element at all.
+12. All URL addresses (`<mdui:Logo>`, `<md:SingleSignOnService>`, `<md:SingleLogoutService>`, `<md:AssertionConsumerService>`, etc.) and `entityID` attribute of `<md:EntityDescriptor>` element must be HTTPS.
+
+[1] In order to allow proper *certificate roll over*, the first certificate might be expired.
+[2] We do not allow any IdP to have more than one `<shibmd:Scope>` presently. It might change in the future though.
+[3] This might change in case of a justified reason for a particular entity.
+
+## Result
+
+When the above tests are finished a XML document with the result is generated.
+
+* In case of no error or warning, the resulting XML document contains just a `0` (zero) as a value in `<returncode>` element:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<validation>
+ <returncode>0</returncode>
+</validation>
+```
+
+* In case of an error (in the following example HTTP schema in `entityID` attribute of `<md:EntityDescriptor>` element) or warning, the resulting XML document contains a `2` as a value in `<returncode>` element and a human readable error in `<message>` element:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<validation>
+ <returncode>2</returncode>
+ <message>HTTP found in entityID. </message>
+</validation>
+```
+
+## Installation
+
+You are free to download, change and use this script for you own SAML metadata validations, be it for you federation or just for metadata validation before requesting it to register in any SAML federation.
+
+The very simple installation process is described in the [README.md](https://github.com/JanOppolzer/saml-validator#installation) file.
+
+## Requirements
+
+The script requires a web server (for example Apache, nginx, lighttpd, etc.) with a PHP support and the PHP requires support for XML.
+
+* Debian:
+`# apt install apache2 php php-xml`
+
+* Gentoo:
+`# USE="simplexml xml xmlwriter" emerge www-servers/apache dev-lang/php`
+
