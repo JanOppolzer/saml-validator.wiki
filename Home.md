@@ -19,8 +19,8 @@ This tool currently includes the following tests:
 11. A correct content of `<eduidmd:RepublishRequest>` element for [eduGAIN export](https://www.eduid.cz/cs/tech/edugain) is required or no `<eduidmd:RepublishRequest>` element at all.
 12. All URL addresses (`<mdui:Logo>`, `<md:SingleSignOnService>`, `<md:SingleLogoutService>`, `<md:AssertionConsumerService>`, etc.) and `entityID` attribute of `<md:EntityDescriptor>` element must be HTTPS.
 
-[1] In order to allow proper *certificate roll over*, the first certificate might be expired.
-[2] We do not allow any IdP to have more than one `<shibmd:Scope>` presently. It might change in the future though.
+[1] In order to allow proper *certificate roll over*, the first certificate might be expired.  
+[2] We do not allow any IdP to have more than one `<shibmd:Scope>` presently. It might change in the future though.  
 [3] This might change in case of a justified reason for a particular entity.
 
 ## Result
@@ -56,10 +56,10 @@ The very simple installation process is described in the [README.md](https://git
 
 The script requires a web server (for example Apache, nginx, lighttpd, etc.) with a PHP support and the PHP requires support for XML.
 
-* Debian:
+* Debian:  
 `# apt install apache2 php php-xml`
 
-* Gentoo:
+* Gentoo:  
 `# USE="simplexml xml xmlwriter" emerge www-servers/apache dev-lang/php`
 
 ## Integration to Jagger
