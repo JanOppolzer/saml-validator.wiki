@@ -82,5 +82,5 @@ To integrate *SAML-validator* to [Jagger](http://jagger.heanet.ie) follow this p
 14. Type `1` in *Expected value for warning*.
 15. Type `2` in *Expected value for error*.
 16. Type `3` in *Expected value for critical*.
-17. Type `message info` in *Elements names containing message*.
+17. Type `message` in *Elements names containing message*.
 
