@@ -16,7 +16,7 @@ This tool currently includes the following tests:
 8. An element `<mdui:Logo>` contained within `<mdui:UIInfo>` is mandatory for *Identity Providers* in order to show an icon in [WAYF/DS](https://www.eduid.cz/en/tech/wayf).
 9. Metadata must contain excatly one `<md:Organization>` element with `<md:OrganizationName>`, `<md:OrganizationDisplayName>` and `<md:OrganizationURL>` elements in both Czech (`xml:lang="cs"`) and English (`xml:lang="en"`) language.
 10. At least one `<md:ContactPerson>` element with `contactType="technical"` attribute must be present and contain `<md:GivenName>`, `<md:SurName>` and `<md:EmailAddress>` elements.
-11. A correct content of `<eduidmd:RepublishRequest>` element for [eduGAIN export](https://www.eduid.cz/cs/tech/edugain) is required or no `<eduidmd:RepublishRequest>` element at all.
+11. A correct content of `<eduidmd:RepublishRequest>` element for [eduGAIN export](https://www.eduid.cz/cs/tech/edugain) or no `<eduidmd:RepublishRequest>` element at all is required.
 12. All URL addresses (`<mdui:Logo>`, `<md:SingleSignOnService>`, `<md:SingleLogoutService>`, `<md:AssertionConsumerService>`, etc.) and `entityID` attribute of `<md:EntityDescriptor>` element must be HTTPS.
 
 [1] In order to allow proper *certificate roll over*, the odd certificates might be expired or have a key bit-size lesser than defined.  
