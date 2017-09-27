@@ -27,22 +27,23 @@ This tool currently includes the following tests:
 
 When the above tests are finished a XML document with the result is generated.
 
-* In case of no error or warning, the resulting XML document contains just a `0` (zero) as a value in `<returncode>` element:
+* In case of no error or warning, the resulting XML document contains just a `0` (zero) as a value in `<returncode>` element and `<message>` element is empty:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <validation>
- <returncode>0</returncode>
+    <returncode>0</returncode>
+    <message></message>
 </validation>
 ```
 
-* In case of an error (in the following example HTTP schema in `entityID` attribute of `<md:EntityDescriptor>` element) or warning, the resulting XML document contains a `2` as a value in `<returncode>` element and a human readable error in `<message>` element:
+* In case of an error (in the following example HTTP schema in `entityID` attribute of `<md:EntityDescriptor>` element) or warning, the resulting XML document contains a `2` (two) as a value in `<returncode>` element and a human readable error in `<message>` element:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <validation>
- <returncode>2</returncode>
- <message>HTTP found in entityID. </message>
+    <returncode>2</returncode>
+    <message>HTTP found in entityID. </message>
 </validation>
 ```
 
