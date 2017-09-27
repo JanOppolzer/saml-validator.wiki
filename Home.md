@@ -8,7 +8,7 @@ This tool currently includes the following tests:
 
 1. Validity against `saml-schema-metadata-2.0.xsd` schema.
 2. Validity agains `sstc-saml-metadata-ui-v1.0.xsd` schema.
-3. Certificates have to be valid and the public keys have satisfy the bit-size condition. 30 days (`$CERTIFICATE_VALIDITY`) and 2048 bits (`$KEY_SIZE`) are the default values [1].
+3. Certificates have to be valid and the public keys have to satisfy the bit-size condition. 30 days (`$CERTIFICATE_VALIDITY` variable) and 2048 bits (`$KEY_SIZE` variable) are the default values [1].
 4. Precisely one `<shibmd:Scope>` element is required within `<md:IDPSSODescriptor>` element and zero or one is allowed within `<md:AttributeAuthorityDescriptor>` element [2].
 5. The `regexp` attribute of all `<shibmd:Scope>` elements must be equal to *false* value [3].
 6. The value of a `<shibmd:Scope>` elements must be equal to a substring of an `entityID` of the entity [3].
@@ -19,7 +19,7 @@ This tool currently includes the following tests:
 11. A correct content of `<eduidmd:RepublishRequest>` element for [eduGAIN export](https://www.eduid.cz/cs/tech/edugain) is required or no `<eduidmd:RepublishRequest>` element at all.
 12. All URL addresses (`<mdui:Logo>`, `<md:SingleSignOnService>`, `<md:SingleLogoutService>`, `<md:AssertionConsumerService>`, etc.) and `entityID` attribute of `<md:EntityDescriptor>` element must be HTTPS.
 
-[1] In order to allow proper *certificate roll over*, the first certificate might be expired.  
+[1] In order to allow proper *certificate roll over*, the odd certificates might be expired or have a key bit-size lesser than defined.  
 [2] We do not allow any IdP to have more than one `<shibmd:Scope>` presently. It might change in the future though.  
 [3] This might change in case of a justified reason for a particular entity.
 
