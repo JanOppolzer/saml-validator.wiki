@@ -12,9 +12,9 @@ This tool currently includes the following tests:
 4. Precisely one `<shibmd:Scope>` element is required within `<md:IDPSSODescriptor>` element and zero or one is allowed within `<md:AttributeAuthorityDescriptor>` element [2].
 5. The `regexp` attribute of all `<shibmd:Scope>` elements must be equal to *false* value [3].
 6. The value of a `<shibmd:Scope>` elements must be equal to a substring of an `entityID` of the entity [3].
-7. Elements `<mdui:DisplayName>`, `<mdui:Description>` and `<mdui:InformationUrl>` contained within `<mdui:UIInfo>` elements must be present in Czech (`xml:lang="cs"`) and English (`xml:lang="en"`) version.
+7. Elements `<mdui:DisplayName>`, `<mdui:Description>` and `<mdui:InformationURL>` contained within `<mdui:UIInfo>` element must be present in Czech (`xml:lang="cs"`) and English (`xml:lang="en"`) language.
 8. An element `<mdui:Logo>` contained within `<mdui:UIInfo>` is mandatory for *Identity Providers* in order to show an icon in [WAYF/DS](https://www.eduid.cz/en/tech/wayf).
-9. Metadata must contain excatly one `<md:Organization>` element with `<md:OrganizationName>`, `<md:OrganizationDisplayName>` and `<md:OrganizationURL>` elements in both Czech (`xml:lang="cs"`) and English (`xml:lang="en"`) variants.
+9. Metadata must contain excatly one `<md:Organization>` element with `<md:OrganizationName>`, `<md:OrganizationDisplayName>` and `<md:OrganizationURL>` elements in both Czech (`xml:lang="cs"`) and English (`xml:lang="en"`) language.
 10. At least one `<md:ContactPerson>` element with `contactType="technical"` attribute must be present and contain `<md:GivenName>`, `<md:SurName>` and `<md:EmailAddress>` elements.
 11. A correct content of `<eduidmd:RepublishRequest>` element for [eduGAIN export](https://www.eduid.cz/cs/tech/edugain) is required or no `<eduidmd:RepublishRequest>` element at all.
 12. All URL addresses (`<mdui:Logo>`, `<md:SingleSignOnService>`, `<md:SingleLogoutService>`, `<md:AssertionConsumerService>`, etc.) and `entityID` attribute of `<md:EntityDescriptor>` element must be HTTPS.
