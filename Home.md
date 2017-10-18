@@ -18,7 +18,7 @@ This tool currently includes the following tests:
 10. At least one `<md:ContactPerson>` element with `contactType="technical"` attribute must be present and contain `<md:GivenName>`, `<md:SurName>` and `<md:EmailAddress>` elements.
 11. A correct content of `<eduidmd:RepublishRequest>` element for [eduGAIN export](https://www.eduid.cz/cs/tech/edugain) or no `<eduidmd:RepublishRequest>` element at all is required.
 12. All URL addresses (`<mdui:Logo>`, `<md:SingleSignOnService>`, `<md:SingleLogoutService>`, `<md:AssertionConsumerService>`, etc.) and `entityID` attribute of `<md:EntityDescriptor>` element must be HTTPS.
-13. SAML 2.0 binding (`Binding="urn:oasis:names:tc:SAML:2.0:bindings:SOAP"` attribute) defined within `<md:AttributeService>` element requires SAML 2.0 token (`protocolSupportEnumeration=urn:oasis:names:tc:SAML:2.0:protocol` attribute) in `<md:AttributeAuthorityDescriptor>` element.
+13. SAML 2.0 binding (`Binding="urn:oasis:names:tc:SAML:2.0:bindings:SOAP"` attribute) defined within `<md:AttributeService>` element requires SAML 2.0 token (`protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol"` attribute) in `<md:AttributeAuthorityDescriptor>` element.
 
 [1] In order to allow proper *certificate roll over*, the odd certificates might be expired or have a key bit-size lesser than defined.  
 [2] We do not allow any IdP to have more than one `<shibmd:Scope>` presently. It might change in the future though.  
