@@ -2,6 +2,8 @@
 
 SAML-validator is a simple script written in PHP to validate SAML metadata. It consists of various tests that metadata has to pass before it is accepted to [Czech academic identity federation eduID.cz](https://www.eduid.cz) or [Testbed federation czTestFed](https://www.eduid.cz/en/cztestfed/index).
 
+The page speaks depending on the browser language -- if set to Czech or Slovak it speaks Czech, otherwise it speaks English.
+
 ## Available Tests
 
 This tool currently includes the following tests:
