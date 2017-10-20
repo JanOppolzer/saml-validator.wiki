@@ -26,6 +26,10 @@ This tool currently includes the following tests:
 [2] We do not allow any IdP to have more than one `<shibmd:Scope>` presently. It might change in the future though.  
 [3] This might change in case of a justified reason for a particular entity.
 
+## Testing Options
+
+There are two ways to test a metadata. Either by uploading a metadata file or by defining an URL address where a metadata can be downloaded from. In the latter option *HTTPS* is required. We don't accept plain *HTTP* (end points, etc.) within federation, anyway.
+
 ## Result
 
 When the above tests are finished a XML document with the result is generated.
