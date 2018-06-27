@@ -68,7 +68,8 @@ The script requires a web server (for example Apache, nginx, lighttpd, etc.) wit
 `# apt install apache2 php php-xml`
 
 * Gentoo:  
-`# USE="exif xml xmlwriter" emerge www-servers/apache dev-lang/php`
+`# echo 'dev-lang/php exif fpm gd xmlwriter' >> /etc/portage/package.use/php`  
+`# emerge www-servers/apache dev-lang/php`
 
 ## Integration to Jagger
 
