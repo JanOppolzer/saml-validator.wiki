@@ -30,6 +30,12 @@ This tool currently includes the following tests:
 
 There are two ways to test a metadata. Either by uploading a metadata file or by defining an URL address where a metadata can be downloaded from. In the latter option *HTTPS* is required. We don't accept plain *HTTP* (end points, etc.) within federation, anyway.
 
+## Skipping Tests
+
+In order to skip a test, it is possible to pass HTTP GET variable `skipCheck` with a list of checks to be skipped. For the list of checks see `validator.php` and look for `check*()` functions.
+
+**Currently only `checkScopeValue` option supported.**
+
 ## Result
 
 When the above tests are finished a XML document with the result is generated.
@@ -68,7 +74,7 @@ The script requires a web server (for example Apache, nginx, lighttpd, etc.) wit
 `# apt install apache2 php php-xml`
 
 * Gentoo:  
-`# echo 'dev-lang/php exif fpm gd xmlwriter' >> /etc/portage/package.use/php`  
+`# echo 'dev-lang/php exif gd xmlwriter' >> /etc/portage/package.use/php`  
 `# emerge www-servers/apache dev-lang/php`
 
 ## Integration to Jagger
