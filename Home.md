@@ -77,7 +77,7 @@ The script requires a web server (for example Apache, nginx, lighttpd, etc.) wit
 `# echo 'dev-lang/php exif gd xmlwriter' >> /etc/portage/package.use/php`  
 `# emerge www-servers/apache dev-lang/php`
 
-## Jagger Integration 
+## Jagger Integration
 
 To integrate *SAML-validator* to [Jagger](http://jagger.heanet.ie) follow this procedure:
 
