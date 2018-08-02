@@ -77,7 +77,7 @@ The script requires a web server (for example Apache, nginx, lighttpd, etc.) wit
 `# echo 'dev-lang/php exif gd xmlwriter' >> /etc/portage/package.use/php`  
 `# emerge www-servers/apache dev-lang/php`
 
-## Integration to Jagger
+## Jagger Integration 
 
 To integrate *SAML-validator* to [Jagger](http://jagger.heanet.ie) follow this procedure:
 
@@ -91,11 +91,12 @@ To integrate *SAML-validator* to [Jagger](http://jagger.heanet.ie) follow this p
 8. Type the URL of your SAML-validator with trailing `?` symbol, i.e. `https://www.example.org/saml-validator/validator.php?`, in *URL of federation validator*.
 9. Type `GET` in *HTTP Method*.
 10. Type `filename` in *Arg name where entity metadata will be assigned to*.
-11. Type `&` in *Args separator in URL (GET)*.
-12. Type `returncode` in *Elements names containing return code*.
-13. Type `0` in *Expected value for success*.
-14. Type `1` in *Expected value for warning*.
-15. Type `2` in *Expected value for error*.
-16. Type `3` in *Expected value for critical*.
-17. Type `message` in *Elements names containing message*.
+11. To skip, for example, checking `<shibmd:Scope>` value, type `skipCheck$:$checkScopeValue` in *Optional args to be sent in POST/GET*.
+12. Type `&` in *Args separator in URL (GET)*.
+13. Type `returncode` in *Elements names containing return code*.
+14. Type `0` in *Expected value for success*.
+15. Type `1` in *Expected value for warning*.
+16. Type `2` in *Expected value for error*.
+17. Type `3` in *Expected value for critical*.
+18. Type `message` in *Elements names containing message*.
 
